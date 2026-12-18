@@ -297,7 +297,7 @@ export default function ClipperPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 max-w-6xl mx-auto h-full overflow-y-auto space-y-6">
+    <div className="p-4 sm:p-6 md:p-8 max-w-6xl mx-auto space-y-5 sm:space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -311,10 +311,10 @@ export default function ClipperPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-8">
         {/* Kolom Kiri: Form & Pengaturan */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+        <div className="lg:col-span-2 space-y-5 sm:space-y-6 min-w-0">
+          <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-gray-100">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
               <Video className="w-5 h-5 text-red-500" /> Sumber Video YouTube
             </h2>
@@ -345,7 +345,7 @@ export default function ClipperPage() {
               </div>
 
               {/* PENGATURAN TARGET AKUN & AUTO-PUBLISH */}
-              <div className="p-5 bg-gray-50 rounded-2xl border border-gray-200/80 space-y-4">
+              <div className="p-4 sm:p-5 bg-gray-50 rounded-2xl border border-gray-200/80 space-y-4">
                 <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
                   <Settings className="w-4 h-4 text-blue-600" /> Konfigurasi Target Akun & Mode Publish
                 </h3>

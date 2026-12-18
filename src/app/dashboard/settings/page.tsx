@@ -364,7 +364,7 @@ export default function SettingsPage() {
       )}
 
       {/* SECTION 1: VIDEO BRANDING & STYLING PRESETS */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
             <Palette className="w-5 h-5" />
@@ -535,7 +535,7 @@ export default function SettingsPage() {
       </div>
 
       {/* SECTION 2: AI CLIPPER TARGET DURATION */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
             <Clock className="w-5 h-5" />
@@ -624,7 +624,7 @@ export default function SettingsPage() {
       </div>
 
       {/* SECTION 3: AUTO-CAPTION & HASHTAG TEMPLATE */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <MessageSquare className="w-5 h-5" />
@@ -719,7 +719,7 @@ export default function SettingsPage() {
       </div>
 
       {/* SECTION 4: WEBHOOK NOTIFICATIONS (DISCORD & TELEGRAM) */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
             <Bell className="w-5 h-5" />
@@ -816,7 +816,7 @@ export default function SettingsPage() {
       </div>
 
       {/* SECTION 5: AUTO SCRAPE & TREND ENGINE */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
@@ -975,7 +975,7 @@ export default function SettingsPage() {
       </div>
 
       {/* SECTION 6: API KEYS & PLATFORM INTEGRATIONS */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <Key className="w-5 h-5" />
@@ -1222,7 +1222,7 @@ export default function SettingsPage() {
       </div>
 
       {/* SECTION 7: PUBLISHER ACCOUNTS OVERVIEW */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
@@ -1290,7 +1290,7 @@ export default function SettingsPage() {
       </div>
 
       {/* SECTION 8: STORAGE & CACHE CLEANER */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <HardDrive className="w-5 h-5" />

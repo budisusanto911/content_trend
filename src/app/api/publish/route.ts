@@ -9,7 +9,15 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { profileId, platforms = ["instagram"], customTitle, tags: customTags, hashtags: customHashtags } = body;
+    const {
+      profileId,
+      platforms = ["instagram"],
+      customTitle,
+      clipPath: explicitClipPath,
+      hook: explicitHook,
+      tags: customTags,
+      hashtags: customHashtags,
+    } = body;
 
     if (!profileId) {
       return NextResponse.json({ success: false, error: "profileId wajib diisi" }, { status: 400 });
@@ -24,8 +32,8 @@ export async function POST(req: Request) {
 
     const lastClip = lastClipStore.get();
     const title = customTitle || lastClip?.title || "Video Klip Pilihan";
-    const hook = lastClip?.hook || "";
-    const clipPath = lastClip?.outputFile || "/clips/final_ready_to_upload.mp4";
+    const hook = explicitHook ?? lastClip?.hook ?? "";
+    const clipPath = explicitClipPath || lastClip?.outputFile || "/clips/final_ready_to_upload.mp4";
     const tags = customTags || lastClip?.tags;
     const hashtags = customHashtags || lastClip?.hashtags;
 
@@ -39,22 +47,26 @@ export async function POST(req: Request) {
       hashtags,
     });
 
-    // Update last clip store with merged results agar link platform sebelumnya tidak hilang
-    const existingPubs = lastClip?.publishedTo || [];
-    const mergedMap = new Map();
-    for (const p of existingPubs) {
-      if (p.platform) mergedMap.set(p.platform, p);
-    }
-    for (const p of publishResults) {
-      if (p.platform) mergedMap.set(p.platform, p);
-    }
-    const finalPublishedTo = Array.from(mergedMap.values());
+    const currentRunSuccess = publishResults.some((r: any) => r.success);
 
-    const hasSuccess = finalPublishedTo.some((r: any) => r.success);
-    lastClipStore.update({
-      published: hasSuccess,
-      publishedTo: finalPublishedTo,
-    });
+    // Hanya update lastClipStore jika mempublish dari AI Clipper (bukan explicitClipPath dari Studio)
+    if (!explicitClipPath) {
+      const existingPubs = lastClip?.publishedTo || [];
+      const mergedMap = new Map();
+      for (const p of existingPubs) {
+        if (p.platform) mergedMap.set(p.platform, p);
+      }
+      for (const p of publishResults) {
+        if (p.platform) mergedMap.set(p.platform, p);
+      }
+      const finalPublishedTo = Array.from(mergedMap.values());
+      const hasSuccess = finalPublishedTo.some((r: any) => r.success);
+
+      lastClipStore.update({
+        published: hasSuccess,
+        publishedTo: finalPublishedTo,
+      });
+    }
 
     // Kirim notifikasi webhook (Discord / Telegram) jika diaktifkan
     try {
@@ -66,7 +78,7 @@ export async function POST(req: Request) {
         title,
         hook,
         videoPath: clipPath,
-        sourceUrl: lastClip?.sourceUrl || "",
+        sourceUrl: explicitClipPath ? "" : (lastClip?.sourceUrl || ""),
         permalinks: validPermalinks,
         status: validPermalinks.length > 0 ? "published" : "error",
       });
@@ -75,7 +87,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({
-      success: hasSuccess,
+      success: currentRunSuccess,
       results: publishResults,
       profileName: profile.name,
       igUsername: profile.igUsername,

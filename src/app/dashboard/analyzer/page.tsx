@@ -222,9 +222,9 @@ And here is the story structure. ${context.contentBrief.storyStructure.join(". "
             <button onClick={() => exportAsCSV(context)} className="shrink-0 flex items-center gap-2 px-3.5 py-2 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-xl text-xs sm:text-sm font-medium"><FileCode2 size={16}/> Export CSV</button>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 space-y-6">
-              <section className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="md:col-span-2 space-y-4 sm:space-y-6 min-w-0">
+              <section className="p-4 sm:p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl">
                 <h3 className="text-lg font-bold flex items-center gap-2 mb-4"><Lightbulb className="text-amber-500" /> Content Opportunity</h3>
                 <div className="p-4 bg-amber-50 dark:bg-amber-900/20 text-amber-900 dark:text-amber-100 rounded-lg mb-4">
                   <span className="font-bold">Unique Angle:</span> {context?.contentOpportunity?.uniqueAngle || 'N/A'}
@@ -233,7 +233,7 @@ And here is the story structure. ${context.contentBrief.storyStructure.join(". "
                 <p className="text-sm text-neutral-600 dark:text-neutral-400"><span className="font-semibold text-neutral-900 dark:text-neutral-100">Format:</span> {context?.contentOpportunity?.recommendedFormat || 'N/A'}</p>
               </section>
               
-              <section className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl">
+              <section className="p-4 sm:p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl">
                 <h3 className="text-lg font-bold mb-4 border-b pb-2">Content Brief</h3>
                 <div className="space-y-4">
                   <div>

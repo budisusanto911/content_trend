@@ -7,12 +7,14 @@ import {
   Activity,
   Bot,
   Compass,
+  Film,
   Flame,
   LayoutDashboard,
   Library,
   Lightbulb,
   Scissors,
   Settings,
+  Smile,
   TrendingUp,
   Users,
   Menu,
@@ -43,6 +45,8 @@ const NAV_ITEMS: NavEntry[] = [
   { href: "/dashboard/rising", label: "Rising", icon: TrendingUp },
   { href: "/dashboard/niche-finder", label: "Niche Finder", icon: Compass },
   { section: "Studio" },
+  { href: "/dashboard/retro-studio", label: "Retro Story Video", icon: Film },
+  { href: "/dashboard/stickman-studio", label: "Stickman Doodle", icon: Smile },
   { href: "/dashboard/analyzer", label: "Analyzer", icon: Lightbulb },
   { href: "/dashboard/library", label: "Library", icon: Library },
   { section: "Automation" },
@@ -97,7 +101,7 @@ export function DashboardLayoutClient({
   };
 
   return (
-    <div className="flex flex-col md:flex-row h-screen bg-[#F7F8FA] text-[#1A1D27] font-sans antialiased">
+    <div className="flex flex-col md:flex-row h-[100dvh] min-h-[100dvh] w-full overflow-x-hidden bg-[#F7F8FA] text-[#1A1D27] font-sans antialiased">
       {/* 1. Mobile Top Header Bar (< md) */}
       <header className="sticky top-0 z-30 flex md:hidden items-center justify-between px-4 py-3 bg-white/90 backdrop-blur-md border-b border-gray-100">
         <div className="flex items-center gap-3">
@@ -326,14 +330,14 @@ export function DashboardLayoutClient({
       </aside>
 
       {/* 4. Main Scrollable Content Area */}
-      <main className="flex-1 flex flex-col overflow-hidden relative">
-        <div className="flex-1 overflow-y-auto pb-20 md:pb-0">
+      <main className="flex-1 min-w-0 flex flex-col overflow-hidden relative">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden pb-24 md:pb-0">
           {children}
         </div>
 
         {/* 5. Mobile Bottom Tab Navigation (< md) */}
         <nav
-          className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-100 flex items-center justify-around py-2 px-1 shadow-[0_-4px_20px_rgb(0,0,0,0.05)]"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-100 flex items-center justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] px-1 shadow-[0_-4px_20px_rgb(0,0,0,0.05)]"
           aria-label="Navigasi Bawah"
         >
           <BottomTabLink

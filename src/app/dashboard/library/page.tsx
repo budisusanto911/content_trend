@@ -50,7 +50,7 @@ export default function LibraryPage() {
   };
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 md:p-10 font-sans max-w-7xl mx-auto">
+    <div className="min-h-full p-4 sm:p-6 md:p-10 font-sans max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 sm:mb-10 gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 flex items-center gap-2">
@@ -66,7 +66,7 @@ export default function LibraryPage() {
 
       <div className="flex md:grid overflow-x-auto pb-4 gap-4 md:gap-6 md:grid-cols-4 snap-x snap-mandatory">
         {COLUMNS.map(column => (
-          <div key={column} className="w-[84vw] sm:w-[320px] md:w-auto shrink-0 md:shrink bg-gray-50/50 border border-gray-100 rounded-3xl p-4 flex flex-col h-[65vh] md:h-[70vh] snap-center">
+          <div key={column} className="w-[84vw] sm:w-[320px] md:w-auto shrink-0 md:shrink bg-gray-50/50 border border-gray-100 rounded-3xl p-4 flex flex-col h-[60dvh] md:h-[70dvh] snap-center">
             <div className="flex items-center justify-between mb-4 px-2">
               <h3 className="font-bold text-sm text-gray-700 uppercase tracking-wider">{column}</h3>
               <span className="bg-white text-xs font-bold px-2 py-1 rounded-full shadow-sm">

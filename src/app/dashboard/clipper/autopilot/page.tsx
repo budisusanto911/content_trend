@@ -346,9 +346,9 @@ export default function AutoPilotPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-6">
         {/* Form */}
-        <form onSubmit={submitForm} className="lg:col-span-2 bg-white rounded-3xl border border-gray-100 p-6 space-y-4 h-fit">
+        <form onSubmit={submitForm} className="lg:col-span-2 bg-white rounded-3xl border border-gray-100 p-4 sm:p-6 space-y-4 h-fit min-w-0">
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-lg">{editingId ? "Edit Target Niche" : "Tambah Target Niche"}</h2>
             {editingId && (

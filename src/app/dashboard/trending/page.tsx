@@ -17,7 +17,7 @@ export default function TrendingTodayPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="animate-pulse space-y-4">
+  if (loading) return <div className="animate-pulse space-y-4 max-w-5xl mx-auto p-4 sm:p-6 md:p-10">
     {[1,2,3].map(i => <div key={i} className="h-40 bg-neutral-200 dark:bg-neutral-800 rounded-xl"></div>)}
   </div>;
 
@@ -46,7 +46,7 @@ export default function TrendingTodayPage() {
             </div>
 
             {/* Content Info */}
-            <div className="flex-1 flex flex-col justify-between py-1">
+            <div className="flex-1 min-w-0 flex flex-col justify-between py-1">
               <div>
                 <h3 className="text-base sm:text-lg font-bold line-clamp-2 leading-tight mb-1">{video.title}</h3>
                 <p className="text-xs sm:text-sm text-neutral-500 font-medium">{video.creator}</p>

@@ -161,7 +161,7 @@ export default function PublisherAccountsPage() {
 
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 max-w-6xl mx-auto h-full overflow-y-auto space-y-6">
+    <div className="p-4 sm:p-6 md:p-8 max-w-6xl mx-auto space-y-5 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8 gap-4">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 sm:w-12 sm:h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center shrink-0">
@@ -197,7 +197,7 @@ export default function PublisherAccountsPage() {
       )}
 
       {isAdding && (
-        <div className="mb-8 p-6 bg-white rounded-3xl border border-gray-100 shadow-sm">
+        <div className="mb-6 sm:mb-8 p-4 sm:p-6 bg-white rounded-3xl border border-gray-100 shadow-sm">
           <h3 className="font-bold mb-4 text-base text-gray-900">Tambah Profil Baru</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             <div>

@@ -55,7 +55,7 @@ export default async function DashboardPage() {
   const recentVideos = videos.slice(0, 4);
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 md:p-10 font-sans">
+    <div className="min-h-full p-4 sm:p-6 md:p-10 font-sans">
       
       {/* Top Navigation / Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-10 gap-4">
@@ -84,16 +84,16 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-10">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 xl:gap-10">
         
         {/* Main Content Area (Left 2 columns) */}
-        <div className="xl:col-span-2 space-y-8">
+        <div className="xl:col-span-2 space-y-6 sm:space-y-8 min-w-0">
           
           {/* Top Cards Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             
             {/* Profile / Status Card */}
-            <div className="bg-white rounded-[2rem] p-6 shadow-[0_4px_20px_rgb(0,0,0,0.03)] flex flex-col items-center relative h-64">
+            <div className="bg-white rounded-[2rem] p-5 sm:p-6 shadow-[0_4px_20px_rgb(0,0,0,0.03)] flex flex-col items-center relative min-h-[15rem] sm:h-64">
               <div className="w-full flex justify-between items-center mb-4">
                 <span className="text-sm font-bold">Profile</span>
                 <Clock size={16} className="text-gray-400" />
@@ -124,7 +124,7 @@ export default async function DashboardPage() {
             </div>
 
             {/* Gradient Card 1: Trending Today */}
-            <div className="bg-gradient-to-br from-[#FFE8D6] via-[#FFB7B2] to-[#FF8B94] rounded-[2rem] p-6 text-gray-900 flex flex-col justify-between shadow-lg shadow-orange-100/50 h-64 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#FFE8D6] via-[#FFB7B2] to-[#FF8B94] rounded-[2rem] p-5 sm:p-6 text-gray-900 flex flex-col justify-between shadow-lg shadow-orange-100/50 min-h-[14rem] sm:h-64 relative overflow-hidden">
               <div className="flex justify-between items-start z-10">
                 <h3 className="font-bold text-sm w-1/2 leading-tight">Trending<br/>Videos</h3>
                 <div className="w-8 h-8 rounded-full border border-gray-900/10 flex items-center justify-center bg-white/20">
@@ -139,7 +139,7 @@ export default async function DashboardPage() {
             </div>
 
             {/* Gradient Card 2: Rising Trends */}
-            <div className="bg-gradient-to-br from-[#A0F0ED] via-[#8EE4F5] to-[#7CB8FF] rounded-[2rem] p-6 text-gray-900 flex flex-col justify-between shadow-lg shadow-blue-100/50 h-64 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#A0F0ED] via-[#8EE4F5] to-[#7CB8FF] rounded-[2rem] p-5 sm:p-6 text-gray-900 flex flex-col justify-between shadow-lg shadow-blue-100/50 min-h-[14rem] sm:h-64 relative overflow-hidden">
               <div className="flex justify-between items-start z-10">
                 <h3 className="font-bold text-sm w-1/2 leading-tight">Total<br/>Analyzed</h3>
                 <div className="w-8 h-8 rounded-full border border-gray-900/10 flex items-center justify-center bg-white/20">
@@ -180,14 +180,14 @@ export default async function DashboardPage() {
               </div>
             </div>
 
-            <div className="relative h-64 w-full flex items-end">
+            <div className="relative h-56 sm:h-64 w-full flex items-end pl-9 sm:pl-12">
                <div className="absolute left-0 top-0 h-[80%] flex flex-col justify-between text-[10px] font-bold text-gray-300 py-4 z-10 w-8 items-center">
                  <span>High</span>
                  <span className="bg-blue-500 text-white px-2 py-0.5 rounded-full">Med</span>
                  <span>Low</span>
                </div>
                
-               <div className="w-full h-full ml-8 sm:ml-12 relative">
+               <div className="w-full h-full relative">
                  <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-60"></div>
                  
                  <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
@@ -206,7 +206,7 @@ export default async function DashboardPage() {
                </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-6 ml-8 sm:ml-12 gap-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-6 pl-9 sm:pl-12 gap-4">
               <div className="flex flex-wrap gap-4 sm:gap-6 text-[11px] font-bold text-gray-500">
                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-[#FF7E8B] rounded-[3px]"></div> Highest Velocity</div>
                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-[#4F46E5] rounded-[3px]"></div> Avg Velocity</div>

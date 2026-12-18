@@ -5,5 +5,8 @@ export async function register() {
 
     const { autoClipScheduler } = await import("@/lib/autoClipScheduler");
     autoClipScheduler.ensureStarted();
+
+    const { studioAutoPilot } = await import("@/lib/studioAutoPilot");
+    studioAutoPilot.ensureStarted();
   }
 }

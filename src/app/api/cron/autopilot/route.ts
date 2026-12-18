@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { trendingJobScheduler } from "@/lib/trendingJobScheduler";
 import { autoClipScheduler } from "@/lib/autoClipScheduler";
+import { studioAutoPilot } from "@/lib/studioAutoPilot";
 
 export const dynamic = "force-dynamic";
 
@@ -21,12 +22,16 @@ export async function GET(request: Request) {
       }
       // 2. Jalankan antrian clip, antrian publish harian, dan auto-cleanup disk
       const tick = await autoClipScheduler.runTick();
+      // 3. Jalankan jadwal auto-build & auto-upload harian Retro & Stickman Studio
+      const studioTick = await studioAutoPilot.runTick();
 
       return NextResponse.json({
         success: true,
         executed: true,
         cleanedFiles: tick.cleanedFiles,
+        studioRan: studioTick.ran,
         status: autoClipScheduler.getStatus(),
+        studioStatus: studioAutoPilot.getStatus(),
       });
     }
 
@@ -48,11 +53,14 @@ export async function POST() {
       await trendingJobScheduler.runScrapeJob("scheduled-job");
     }
     const tick = await autoClipScheduler.runTick();
+    const studioTick = await studioAutoPilot.runTick();
     return NextResponse.json({
       success: true,
       executed: true,
       cleanedFiles: tick.cleanedFiles,
+      studioRan: studioTick.ran,
       status: autoClipScheduler.getStatus(),
+      studioStatus: studioAutoPilot.getStatus(),
     });
   } catch (error: any) {
     return NextResponse.json(
