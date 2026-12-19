@@ -165,8 +165,8 @@ export default function StickmanStudioPage() {
   const [isLoadingPreset, setIsLoadingPreset] = useState(false);
   const [isPreviewing, setIsPreviewing] = useState(false);
   const [isRendering, setIsRendering] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState<string | null>("/clips/stickman_preview.png");
-  const [videoUrl, setVideoUrl] = useState<string | null>("/clips/stickman_demo.mp4");
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<"video" | "preview">("video");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -835,6 +835,7 @@ export default function StickmanStudioPage() {
                   autoPlay
                   loop
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover"
                 />
               ) : previewUrl ? (

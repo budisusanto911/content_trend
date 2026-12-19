@@ -107,7 +107,7 @@ export function StudioPublishPanel({
         body: JSON.stringify({
           profileId: selectedProfileId,
           platforms,
-          clipPath: videoUrl,
+          clipPath: videoUrl.split("?")[0],
           customTitle: title.trim() || defaultTitle,
           hook: defaultHook,
         }),

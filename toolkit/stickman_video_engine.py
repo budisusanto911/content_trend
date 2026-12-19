@@ -89,8 +89,14 @@ FONT_PATHS = {
 def load_font(role: str, size: int) -> ImageFont.FreeTypeFont:
     for p in FONT_PATHS.get(role, []):
         if os.path.exists(p):
-            return ImageFont.truetype(p, size)
-    return ImageFont.load_default()
+            try:
+                return ImageFont.truetype(p, size)
+            except Exception:
+                continue
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
 
 # =============================================================================
 # 2. BACKGROUND PAPER GENERATOR (Graph, Lined, Dotted, Sketchbook)
@@ -1262,6 +1268,7 @@ async def render_stickman_reel(
 
     cmd += [
         "-c:v", "libx264", "-preset", "fast", "-crf", "21", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
         "-c:a", "aac", "-b:a", "192k",
         "-t", f"{total_dur:.2f}",
         output_mp4,
