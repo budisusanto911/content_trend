@@ -60,6 +60,15 @@ export class RetroVideoService {
     return path.dirname(path.dirname(scriptPath));
   }
 
+  private static formatError(base: string, logs: string): string {
+    const trimmed = logs.trim();
+    if (!trimmed) return base;
+    const lines = trimmed.split(/\r?\n/).filter(Boolean);
+    const tail = lines.slice(-6).join(" | ");
+    const detail = tail.length > 500 ? `...${tail.slice(-500)}` : tail;
+    return `${base}: ${detail}`;
+  }
+
   /**
    * Generates a fast 1-frame preview image for a specific scene
    */
@@ -100,10 +109,23 @@ export class RetroVideoService {
 
     return new Promise((resolve) => {
       let logs = "";
+      let stderr = "";
       const proc = spawn(pythonBin, args, { cwd: rootDir });
 
       proc.stdout.on("data", (d) => { logs += d.toString(); });
-      proc.stderr.on("data", (d) => { logs += d.toString(); });
+      proc.stderr.on("data", (d) => {
+        const s = d.toString();
+        logs += s;
+        stderr += s;
+      });
+
+      proc.on("error", (err) => {
+        resolve({
+          success: false,
+          error: `Preview spawn failed (${pythonBin}): ${err.message}`,
+          logs,
+        });
+      });
 
       proc.on("close", (code) => {
         if (code === 0 && fs.existsSync(fullOutputPath)) {
@@ -115,7 +137,7 @@ export class RetroVideoService {
         } else {
           resolve({
             success: false,
-            error: `Preview render exited with code ${code}`,
+            error: this.formatError(`Preview render exited with code ${code}`, stderr || logs),
             logs,
           });
         }
@@ -159,10 +181,24 @@ export class RetroVideoService {
 
     return new Promise((resolve) => {
       let logs = "";
+      let stderr = "";
       const proc = spawn(pythonBin, args, { cwd: rootDir });
 
       proc.stdout.on("data", (d) => { logs += d.toString(); });
-      proc.stderr.on("data", (d) => { logs += d.toString(); });
+      proc.stderr.on("data", (d) => {
+        const s = d.toString();
+        logs += s;
+        stderr += s;
+      });
+
+      proc.on("error", (err) => {
+        try { fs.unlinkSync(scenesFile); } catch {}
+        resolve({
+          success: false,
+          error: `Video render spawn failed (${pythonBin}): ${err.message}`,
+          logs,
+        });
+      });
 
       proc.on("close", (code) => {
         try { fs.unlinkSync(scenesFile); } catch {}
@@ -175,7 +211,7 @@ export class RetroVideoService {
         } else {
           resolve({
             success: false,
-            error: `Video render failed with code ${code}`,
+            error: this.formatError(`Video render failed with code ${code}`, stderr || logs),
             logs,
           });
         }
