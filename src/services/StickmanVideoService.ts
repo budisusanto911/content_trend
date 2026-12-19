@@ -67,6 +67,15 @@ export class StickmanVideoService {
     return path.dirname(path.dirname(this.getScriptPath()));
   }
 
+  private static formatError(base: string, logs: string): string {
+    const trimmed = logs.trim();
+    if (!trimmed) return base;
+    const lines = trimmed.split(/\r?\n/).filter(Boolean);
+    const tail = lines.slice(-6).join(" | ");
+    const detail = tail.length > 500 ? `...${tail.slice(-500)}` : tail;
+    return `${base}: ${detail}`;
+  }
+
   static async generatePreview(options: StickmanVideoOptions): Promise<StickmanVideoResult> {
     const pythonBin = this.getPythonPath();
     const scriptPath = this.getScriptPath();
@@ -98,14 +107,22 @@ export class StickmanVideoService {
 
     return new Promise((resolve) => {
       let logs = "";
+      let stderr = "";
       const proc = spawn(pythonBin, args, { cwd: rootDir });
       proc.stdout.on("data", (d) => { logs += d.toString(); });
-      proc.stderr.on("data", (d) => { logs += d.toString(); });
+      proc.stderr.on("data", (d) => {
+        const s = d.toString();
+        logs += s;
+        stderr += s;
+      });
+      proc.on("error", (err) => {
+        resolve({ success: false, error: `Preview spawn failed (${pythonBin}): ${err.message}`, logs });
+      });
       proc.on("close", (code) => {
         if (code === 0 && fs.existsSync(fullOutputPath)) {
           resolve({ success: true, previewUrl: `/clips/${filename}`, logs });
         } else {
-          resolve({ success: false, error: `Preview failed (code ${code})`, logs });
+          resolve({ success: false, error: this.formatError(`Preview failed (code ${code})`, stderr || logs), logs });
         }
       });
     });
@@ -146,15 +163,24 @@ export class StickmanVideoService {
 
     return new Promise((resolve) => {
       let logs = "";
+      let stderr = "";
       const proc = spawn(pythonBin, args, { cwd: rootDir });
       proc.stdout.on("data", (d) => { logs += d.toString(); });
-      proc.stderr.on("data", (d) => { logs += d.toString(); });
+      proc.stderr.on("data", (d) => {
+        const s = d.toString();
+        logs += s;
+        stderr += s;
+      });
+      proc.on("error", (err) => {
+        try { fs.unlinkSync(scenesFile); } catch {}
+        resolve({ success: false, error: `Render spawn failed (${pythonBin}): ${err.message}`, logs });
+      });
       proc.on("close", (code) => {
         try { fs.unlinkSync(scenesFile); } catch {}
         if (code === 0 && fs.existsSync(fullOutputPath)) {
           resolve({ success: true, videoUrl: `/clips/${outputFilename}`, logs });
         } else {
-          resolve({ success: false, error: `Render failed (code ${code})`, logs });
+          resolve({ success: false, error: this.formatError(`Render failed (code ${code})`, stderr || logs), logs });
         }
       });
     });

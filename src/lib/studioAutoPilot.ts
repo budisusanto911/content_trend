@@ -444,6 +444,7 @@ class StudioAutoPilot {
         });
 
         if (!renderRes.success || !renderRes.videoUrl) {
+          console.error("[StudioAutoPilot] Retro render failed:", renderRes.error, renderRes.logs);
           throw new Error(renderRes.error || "Gagal merender video Retro Story");
         }
         videoUrl = renderRes.videoUrl;
@@ -503,6 +504,7 @@ class StudioAutoPilot {
         });
 
         if (!renderRes.success || !renderRes.videoUrl) {
+          console.error("[StudioAutoPilot] Stickman render failed:", renderRes.error, renderRes.logs);
           throw new Error(renderRes.error || "Gagal merender video Stickman Doodle");
         }
         videoUrl = renderRes.videoUrl;
