@@ -108,7 +108,7 @@ export function DashboardSidebar({ videos }: { videos: any[] }) {
                 >
                   <div className="w-20 shrink-0">
                     <p className="text-[11px] text-gray-400 font-bold mb-0.5">
-                      {video.uploadTime ? new Date(video.uploadTime).toLocaleDateString() : 'Today'}
+                      {video.uploadTime ? new Date(video.uploadTime).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' }) : 'Today'}
                     </p>
                     <p className="text-[11px] font-black text-gray-800">
                       {video.metrics.views >= 1000000 ? (video.metrics.views/1000000).toFixed(1)+'M' : (video.metrics.views/1000).toFixed(0)+'K'} views
